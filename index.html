@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ôn thi Xác suất Thống kê HUST (MI2020 / MI2021)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar / Mobile Drawer -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" id="brandHomeLink">
+          <div class="brand-badge" aria-hidden="true">XSTK</div>
+          <div>
+            <div class="brand-title">Ôn thi Cuối kỳ</div>
+            <div class="brand-sub">HUST • MI2020 &amp; MI2021</div>
+          </div>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Đóng thanh điều hướng">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="Chế độ ôn tập">
+        <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+          <span class="nav-icon" data-icon="layoutDashboard"></span>
+          <span class="nav-label">Tổng quan &amp; Cấu trúc</span>
+        </button>
+        <button type="button" class="nav-item" data-view="practice">
+          <span class="nav-icon" data-icon="bookOpen"></span>
+          <span class="nav-label">Luyện theo Dạng bài</span>
+          <span class="nav-pill" id="navTotalQuestions">31</span>
+        </button>
+        <button type="button" class="nav-item" data-view="exam">
+          <span class="nav-icon" data-icon="timer"></span>
+          <span class="nav-label">Thi thử 90 phút</span>
+          <span class="nav-pill">7 đề</span>
+        </button>
+        <button type="button" class="nav-item" data-view="formulas">
+          <span class="nav-icon" data-icon="sigma"></span>
+          <span class="nav-label">Công thức &amp; Máy tính</span>
+        </button>
+        <button type="button" class="nav-item" data-view="flashcards">
+          <span class="nav-icon" data-icon="layers"></span>
+          <span class="nav-label">Flashcards nhận dạng</span>
+          <span class="nav-pill" id="navFlashcardCount">20</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress" aria-label="Tiến độ nắm vững ngân hàng câu hỏi">
+        <div class="progress-head">
+          <span>Tiến độ ôn tập</span>
+          <strong class="tabular" id="sidebarProgressPct">0%</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebarProgressTrack">
+          <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta tabular" id="sidebarProgressMeta">0 / 31 câu đã nắm vững</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-ghost btn-sm full-width" id="openTablesBtn">
+          <span data-icon="table"></span>
+          <span>Bảng tra z<sub>α</sub> &amp; Student t</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm full-width" id="themeToggleBtn" aria-pressed="false">
+          <span id="themeIconWrap" data-icon="moon"></span>
+          <span id="themeLabel">Chế độ tối</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Mở menu điều hướng" aria-controls="sidebar" aria-expanded="false">
+            <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 class="page-title" id="pageTitle">Tổng quan &amp; Cấu trúc đề thi</h1>
+            <p class="page-subtitle" id="pageSubtitle">Phân tích từ 7 đề thi cuối kỳ HUST (2023.2 – 2025.2)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="quickFormulaBtn">
+            <span data-icon="table"></span>
+            <span class="hide-xs">Bảng tra</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="quickExamBtn">
+            <span data-icon="timer"></span>
+            <span>Thi thử 90p</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile Adaptive Bottom Navigation (<= 5 destinations) -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh trên di động">
+      <button type="button" class="bottom-nav-item active" data-view="dashboard" aria-current="page">
+        <span data-icon="layoutDashboard"></span>
+        <span>Tổng quan</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="practice">
+        <span data-icon="bookOpen"></span>
+        <span>Dạng bài</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="exam">
+        <span data-icon="timer"></span>
+        <span>Thi thử</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="formulas">
+        <span data-icon="sigma"></span>
+        <span>Công thức</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-view="flashcards">
+        <span data-icon="layers"></span>
+        <span>Thẻ nhớ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Native Accessible Dialog: Critical Value Tables -->
+  <dialog class="native-dialog dialog-lg" id="tablesModal" aria-labelledby="tablesModalTitle">
+    <div class="modal-header">
+      <div>
+        <h2 id="tablesModalTitle">Phụ lục Bảng tra Giá trị tới hạn (HUST)</h2>
+        <p class="muted-sm">Các mốc thường gặp nhất trong 7 đề thi cuối kỳ MI2020 &amp; MI2021</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeTablesModal" aria-label="Đóng bảng tra">
+        <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="tablesModalBody"></div>
+  </dialog>
+
+  <!-- Native Accessible Dialog: Image Zoom Lightbox -->
+  <dialog class="native-dialog dialog-image" id="imageModal" aria-labelledby="imageModalCaption">
+    <div class="modal-header">
+      <h2 id="imageModalCaption" class="modal-title-sm">Hình ảnh đề bài</h2>
+      <button type="button" class="icon-btn" id="closeImageModal" aria-label="Đóng hình phóng to">
+        <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body center-box">
+      <img id="imageModalImg" src="" alt="" />
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Dialog: Destructive / Exam Confirmation -->
+  <dialog class="native-dialog dialog-sm" id="confirmModal" aria-labelledby="confirmModalTitle">
+    <div class="modal-header">
+      <h2 id="confirmModalTitle" class="modal-title-sm">Xác nhận thao tác</h2>
+      <button type="button" class="icon-btn" id="closeConfirmModal" aria-label="Đóng hộp thoại">
+        <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmModalDesc" class="muted-sm" style="margin-bottom:18px"></p>
+      <div class="row-gap" style="justify-content:flex-end">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">Hủy bỏ</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmOkBtn">Xác nhận</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Non-focus-stealing Accessible Toast Region -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="study-content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
