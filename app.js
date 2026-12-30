@@ -59,19 +59,6 @@
   const SEMESTER_RANGE = SEMESTERS.length > 1
     ? `${SEMESTERS[SEMESTERS.length - 1]} – ${SEMESTERS[0]}`
     : (SEMESTERS[0] || "");
-  const COURSE_ORDER = ["MI2020", "MI2020E", "MI2020Q", "MI2021", "Khác"];
-  const COURSES = [...new Set(DATA.exams.map((e) => e.courseCode))].sort((a, b) => {
-    const ia = COURSE_ORDER.indexOf(a);
-    const ib = COURSE_ORDER.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  });
-  const COURSE_LABELS = {
-    MI2020: "MI2020 (3TC)",
-    MI2020E: "MI2020E (English)",
-    MI2020Q: "MI2020Q",
-    MI2021: "MI2021 (2TC)",
-    "Khác": "Khác (không ghi mã)",
-  };
 
   // Persisted state
   function loadState() {
@@ -126,11 +113,11 @@
   const initialHash = window.location.hash.replace("#", "");
   const ui = {
     view: VALID_VIEWS.includes(initialHash) ? initialHash : "dashboard",
-    blueprintCourse: "MI2020",
+    blueprintKey: "MI2020_NEW",
     practice: {
       category: "all",
       semester: "all",
-      course: "all",
+      examId: "all",
       status: "all",
       query: "",
       openAnswers: {},
@@ -350,24 +337,24 @@
 
   const VIEW_META = {
     dashboard: {
-      title: "Tổng quan & Cấu trúc đề thi",
-      sub: `Phân tích từ ${DATA.exams.length} đề thi cuối kỳ HUST (${ALL_QUESTIONS.length} câu hỏi, ${SEMESTER_RANGE})`,
+      title: "Tổng quan & Cấu trúc đề MI2020",
+      sub: `Phân tích từ ${DATA.exams.length} đề thi cuối kỳ MI2020 HUST (${ALL_QUESTIONS.length} câu hỏi, ${SEMESTER_RANGE})`,
     },
     practice: {
-      title: "Ngân hàng Luyện theo Dạng bài",
-      sub: "Lọc theo 5 chuyên đề trọng tâm, học kỳ, mã học phần — tự kiểm tra đáp số trước khi xem lời giải",
+      title: "Ngân hàng Luyện theo Dạng bài MI2020",
+      sub: "Lọc theo 5 chuyên đề trọng tâm, học kỳ hoặc từng đề gốc — tự kiểm tra đáp số trước khi xem lời giải",
     },
     exam: {
-      title: "Phòng thi thử 90 phút",
-      sub: `Làm full ${DATA.exams.length} đề gốc HUST hoặc tạo đề ngẫu nhiên chuẩn cấu trúc, bấm giờ và tự chấm thang 10`,
+      title: "Phòng thi thử 90 phút — MI2020",
+      sub: `Làm full ${DATA.exams.length} đề gốc MI2020 hoặc trộn đề ngẫu nhiên chuẩn format 2025+ (4 câu) / truyền thống (5 câu)`,
     },
     formulas: {
       title: "Sổ tay Công thức & Máy tính Thống kê",
-      sub: `Hệ thống hóa công thức xuất hiện trong ${DATA.exams.length} đề thật kèm máy tính kiểm tra kết quả Casio tức thì`,
+      sub: `Hệ thống hóa công thức xuất hiện trong ${DATA.exams.length} đề MI2020 kèm máy tính kiểm tra kết quả Casio tức thì`,
     },
     flashcards: {
-      title: "Flashcards Nhận dạng & Mẹo giải nhanh",
-      sub: `${STUDY.flashcards.length} thẻ ghi nhớ những bẫy hay sai nhất trong đề thi Xác suất Thống kê HUST`,
+      title: "Flashcards Nhận dạng & Mẹo giải MI2020",
+      sub: `${STUDY.flashcards.length} thẻ ghi nhớ những bẫy hay sai nhất trong đề thi Xác suất Thống kê MI2020 HUST`,
     },
   };
 
@@ -408,7 +395,7 @@
       ? (persisted.examHistory.reduce((s, h) => s + h.score, 0) / persisted.examHistory.length).toFixed(1)
       : "—";
 
-    const bp = STUDY.blueprints[ui.blueprintCourse];
+    const bp = STUDY.blueprints[ui.blueprintKey] || STUDY.blueprints.MI2020_NEW;
     const bpColsClass = bp.slots.length === 5 ? "cols-5" : "cols-4";
     const segColors = ["var(--accent)", "var(--teal)", "var(--indigo)", "var(--blue)", "var(--amber)"];
 
@@ -456,7 +443,7 @@
               <div class="row-between" style="margin-bottom:8px">
                 <div class="row-gap">
                   <span class="badge ${cat.badgeClass}">${icon(CAT_ICON[cat.id], 13)} ${cat.shortName}</span>
-                  <span class="badge badge-neutral">${q.semester} • ${q.courseCode}</span>
+                  <span class="badge badge-neutral">Kỳ ${q.semester}</span>
                   ${st === "review" ? '<span class="badge badge-amber">Cần ôn lại</span>' : ""}
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" data-open-question="${q.id}">
@@ -517,8 +504,8 @@
             </div>
             <div class="hero-copy">
               <div>
-                <span class="badge badge-navy" style="margin-bottom:8px">${icon("sparkles", 13)} Lộ trình HUST MI2020 &amp; MI2021</span>
-                <h2 class="hero-title">${pct === 100 ? "Sẵn sàng bước vào phòng thi!" : "Tập trung đúng 5 dạng đề thi thật"}</h2>
+                <span class="badge badge-navy" style="margin-bottom:8px">${icon("sparkles", 13)} Lộ trình HUST MI2020 (3 tín chỉ)</span>
+                <h2 class="hero-title">${pct === 100 ? "Sẵn sàng bước vào phòng thi MI2020!" : "Tập trung đúng 5 dạng đề MI2020"}</h2>
               </div>
               <div class="segment-bar" aria-label="Phân bổ trạng thái câu hỏi">
                 <div class="seg-mastered" style="width:${(mastered / total) * 100}%"></div>
@@ -548,8 +535,8 @@
           <div class="bento-side">
             <div class="mini-kpi">
               <div>
-                <div class="mini-kpi-label">Ngân hàng đề thật</div>
-                <div class="mini-kpi-sub">${DATA.exams.filter((e) => e.courseCode === "MI2020").length} MI2020 • ${DATA.exams.filter((e) => e.courseCode === "MI2021").length} MI2021 • ${DATA.exams.filter((e) => e.courseCode !== "MI2020" && e.courseCode !== "MI2021").length} đề khác</div>
+                <div class="mini-kpi-label">Ngân hàng đề MI2020</div>
+                <div class="mini-kpi-sub">${SEMESTERS.length} học kỳ (${SEMESTER_RANGE}) • 100% cuối kỳ</div>
               </div>
               <div class="mini-kpi-val tabular">${DATA.exams.length} / ${total}</div>
             </div>
@@ -577,9 +564,9 @@
               <h2 class="section-title">${bp.title}</h2>
               <p class="muted-sm" style="margin-top:4px">${bp.summary}</p>
             </div>
-            <div class="segmented" role="tablist" aria-label="Chọn mã học phần">
-              <button type="button" role="tab" aria-selected="${ui.blueprintCourse === "MI2020"}" class="segmented-btn ${ui.blueprintCourse === "MI2020" ? "active" : ""}" data-bp="MI2020">MI2020 (3TC)</button>
-              <button type="button" role="tab" aria-selected="${ui.blueprintCourse === "MI2021"}" class="segmented-btn ${ui.blueprintCourse === "MI2021" ? "active" : ""}" data-bp="MI2021">MI2021 (2TC)</button>
+            <div class="segmented" role="tablist" aria-label="Chọn format đề thi MI2020">
+              <button type="button" role="tab" aria-selected="${ui.blueprintKey === "MI2020_NEW"}" class="segmented-btn ${ui.blueprintKey === "MI2020_NEW" ? "active" : ""}" data-bp="MI2020_NEW">Format 2025+ (4 câu)</button>
+              <button type="button" role="tab" aria-selected="${ui.blueprintKey === "MI2020_CLASSIC"}" class="segmented-btn ${ui.blueprintKey === "MI2020_CLASSIC" ? "active" : ""}" data-bp="MI2020_CLASSIC">Format 2021–24 (5 câu)</button>
             </div>
           </div>
           <div class="time-bar" aria-hidden="true">
@@ -673,8 +660,7 @@
     const metaBadges = isExamMode
       ? `<span class="badge badge-neutral">Nguồn: ${q.examTitle} (${q.label})</span> ${ptsBadge}`
       : `<span class="badge ${cat.badgeClass}">${icon(CAT_ICON[cat.id], 13)} ${cat.shortName}</span>
-         <span class="badge badge-neutral">${q.semester}</span>
-         <span class="badge badge-neutral">${q.courseCode}</span>
+         <span class="badge badge-neutral">Kỳ ${q.semester}</span>
          ${ptsBadge}`;
 
     const topicTags = (!isExamMode && q.topics && q.topics.length)
@@ -772,7 +758,7 @@
     return ALL_QUESTIONS.filter((q) => {
       if (f.category !== "all" && !q.categories.includes(f.category)) return false;
       if (f.semester !== "all" && q.semester !== f.semester) return false;
-      if (f.course !== "all" && q.courseCode !== f.course) return false;
+      if (f.examId !== "all" && q.examId !== f.examId) return false;
       if (f.status !== "all" && getStatus(q.id) !== f.status) return false;
       if (qLower) {
         const hay = `${q.examTitle} ${q.label} ${q.statement} ${q.topics.join(" ")} ${q.parts.map((p) => p.text).join(" ")}`.toLowerCase();
@@ -812,15 +798,15 @@
           <div class="filter-controls">
             <div class="search-wrap">
               <span class="search-icon">${icon("search", 16)}</span>
-              <input type="search" class="input input-search" id="practiceSearchInput" value="${escapeHtml(f.query)}" aria-label="Tìm kiếm câu hỏi" placeholder="Tìm theo từ khóa (vd: Bayes, CLT, Student, pin, trứng vịt)..." />
+              <input type="search" class="input input-search" id="practiceSearchInput" value="${escapeHtml(f.query)}" aria-label="Tìm kiếm câu hỏi" placeholder="Tìm theo từ khóa (vd: Bayes, CLT, Student, Poisson, đèn LED, pin)..." />
             </div>
             <select class="select" id="practiceSemesterSelect" aria-label="Lọc theo học kỳ">
               <option value="all">Mọi học kỳ (${SEMESTERS.length})</option>
               ${SEMESTERS.map((s) => `<option value="${s}" ${f.semester === s ? "selected" : ""}>Kỳ ${s}</option>`).join("")}
             </select>
-            <select class="select" id="practiceCourseSelect" aria-label="Lọc theo mã học phần">
-              <option value="all">Mọi mã học phần</option>
-              ${COURSES.map((c) => `<option value="${c}" ${f.course === c ? "selected" : ""}>${COURSE_LABELS[c] || c}</option>`).join("")}
+            <select class="select" id="practiceExamSelect" aria-label="Lọc theo đề thi">
+              <option value="all">Mọi đề MI2020 (${DATA.exams.length} đề)</option>
+              ${DATA.exams.map((e) => `<option value="${e.id}" ${f.examId === e.id ? "selected" : ""}>${escapeHtml(e.title)}</option>`).join("")}
             </select>
             <select class="select" id="practiceStatusSelect" aria-label="Lọc theo trạng thái ôn tập">
               <option value="all">Mọi trạng thái</option>
@@ -912,51 +898,49 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  function buildRandomExam(courseType) {
+  function buildRandomExam(formatType) {
     stopExamTimer();
-    const isSelfContainedVi = (q) =>
-      q.courseCode !== "MI2020E" &&
+    const isSelfContained = (q) =>
       !/số liệu ở\s*câu/i.test(q.statement) &&
       !/Câu\s*[34]/i.test(q.statement);
-    const poolBase = ALL_QUESTIONS.filter(isSelfContainedVi);
+    const poolBase = ALL_QUESTIONS.filter(isSelfContained);
     const probPool = poolBase.filter((q) => q.primaryCategory === "prob");
     const rv1dPool = poolBase.filter((q) => q.primaryCategory === "rv1d");
     const rv2dPool = poolBase.filter((q) => q.primaryCategory === "rv2d");
-    const estPool = poolBase.filter((q) => q.categories.includes("estimation"));
-    const testPool = poolBase.filter((q) => q.categories.includes("testing"));
+    const combined4Pool = poolBase.filter((q) => q.points === 4);
+    const est2Pool = poolBase.filter((q) => q.points === 2 && q.categories.includes("estimation"));
+    const test2Pool = poolBase.filter((q) => q.points === 2 && q.categories.includes("testing"));
 
     const chosen = [];
     const usedIds = new Set();
-    const addUnique = (pool) => {
+    const addUnique = (pool, forcedPts) => {
       const avail = pool.filter((q) => !usedIds.has(q.id));
       const pick = pickRandom(avail.length ? avail : pool);
       if (pick) {
         usedIds.add(pick.id);
-        chosen.push({ ...pick });
+        chosen.push({ ...pick, points: forcedPts });
       }
     };
 
-    if (courseType === "MI2020") {
-      addUnique(probPool);
-      addUnique(rv1dPool);
-      addUnique(rv2dPool);
-      addUnique(estPool);
-      addUnique(testPool);
-      chosen.forEach((q) => { q.points = 2.0; });
+    const isNewFormat = formatType === "MI2020_NEW";
+    addUnique(probPool, 2.0);
+    addUnique(rv1dPool, 2.0);
+    addUnique(rv2dPool, 2.0);
+    if (isNewFormat) {
+      addUnique(combined4Pool.length ? combined4Pool : est2Pool, 4.0);
     } else {
-      addUnique(probPool);
-      addUnique(rv1dPool);
-      addUnique(estPool);
-      addUnique(testPool);
-      chosen.forEach((q) => { q.points = 2.5; });
+      addUnique(est2Pool, 2.0);
+      addUnique(test2Pool, 2.0);
     }
 
     ui.exam = {
       ...ui.exam,
       mode: "random",
-      examId: `random-${courseType}-${Date.now()}`,
-      title: `Đề trộn ngẫu nhiên chuẩn ${courseType} (${chosen.length} câu)`,
-      courseCode: courseType,
+      examId: `random-${formatType}-${Date.now()}`,
+      title: isNewFormat
+        ? "Đề trộn MI2020 Format 2025+ (4 câu: 2–2–2–4đ)"
+        : "Đề trộn MI2020 Truyền thống (5 câu × 2đ)",
+      courseCode: "MI2020",
       questions: chosen,
       appendix: DATA.exams.find((e) => e.appendix)?.appendix || null,
       secondsLeft: 90 * 60,
@@ -966,7 +950,7 @@
       drafts: {},
       scores: {},
     };
-    showToast(`Đã tạo đề trộn chuẩn ${courseType} (${chosen.length} câu)`);
+    showToast(`Đã tạo ${ui.exam.title}`);
   }
 
   function calcCurrentExamScore() {
@@ -987,7 +971,7 @@
         <div class="card">
           <div class="row-between">
             <div class="row-gap">
-              <label for="examPickerSelect" class="field-label" style="margin:0">Chọn đề gốc HUST (${DATA.exams.length} đề):</label>
+              <label for="examPickerSelect" class="field-label" style="margin:0">Chọn đề gốc MI2020 (${DATA.exams.length} đề):</label>
               <select class="select" id="examPickerSelect">
                 ${SEMESTERS.map((sem) => `
                   <optgroup label="Học kỳ ${sem}">
@@ -1001,8 +985,8 @@
               </select>
             </div>
             <div class="row-gap">
-              <button type="button" class="btn btn-secondary btn-sm" id="randomMI2020Btn">${icon("shuffle", 15)} Trộn đề MI2020 (5 câu)</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="randomMI2021Btn">${icon("shuffle", 15)} Trộn đề MI2021 (4 câu)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="randomMI2020NewBtn">${icon("shuffle", 15)} Trộn đề 2025+ (4 câu)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="randomMI2020ClassicBtn">${icon("shuffle", 15)} Trộn đề 5 câu</button>
             </div>
           </div>
         </div>
@@ -1153,9 +1137,9 @@
               <p class="muted-sm" style="margin-top:4px">Nhập bảng tần số dạng <code>giá_trị: tần_số</code> hoặc khoảng <code>[a-b): tần_số</code> để đối chiếu kết quả bấm máy Casio.</p>
             </div>
             <div class="row-gap">
-              <button type="button" class="btn btn-secondary btn-sm" data-preset="pin2025">Mẫu: Pin 2025.1</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-preset="sp2025">Mẫu: SP 2025.2</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-preset="trung2024">Mẫu: Trứng 2024.2</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="pin2025">Mẫu: Pin 2025.1 Đ1</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="led2025">Mẫu: LED 2025.1 Đ2</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset="sp2025">Mẫu: SP 2025.2 Đ3</button>
             </div>
           </div>
 
@@ -1586,7 +1570,7 @@
     // Dashboard
     main.querySelectorAll("[data-bp]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ui.blueprintCourse = btn.dataset.bp;
+        ui.blueprintKey = btn.dataset.bp;
         renderMain();
       });
     });
@@ -1598,7 +1582,7 @@
       btn.addEventListener("click", () => {
         ui.practice.category = btn.dataset.jumpCat;
         ui.practice.semester = "all";
-        ui.practice.course = "all";
+        ui.practice.examId = "all";
         ui.practice.status = "all";
         ui.practice.query = "";
         setView("practice");
@@ -1610,7 +1594,7 @@
         const qId = btn.dataset.openQuestion;
         ui.practice.category = "all";
         ui.practice.semester = "all";
-        ui.practice.course = "all";
+        ui.practice.examId = "all";
         ui.practice.status = "all";
         ui.practice.query = "";
         setView("practice");
@@ -1666,8 +1650,8 @@
     const semSel = document.getElementById("practiceSemesterSelect");
     if (semSel) semSel.addEventListener("change", (e) => { ui.practice.semester = e.target.value; renderMain(); });
 
-    const courseSel = document.getElementById("practiceCourseSelect");
-    if (courseSel) courseSel.addEventListener("change", (e) => { ui.practice.course = e.target.value; renderMain(); });
+    const examSel = document.getElementById("practiceExamSelect");
+    if (examSel) examSel.addEventListener("change", (e) => { ui.practice.examId = e.target.value; renderMain(); });
 
     const statusSel = document.getElementById("practiceStatusSelect");
     if (statusSel) statusSel.addEventListener("change", (e) => { ui.practice.status = e.target.value; renderMain(); });
@@ -1677,7 +1661,7 @@
       resetBtn.addEventListener("click", () => {
         ui.practice.category = "all";
         ui.practice.semester = "all";
-        ui.practice.course = "all";
+        ui.practice.examId = "all";
         ui.practice.status = "all";
         ui.practice.query = "";
         showToast("Đã đặt lại toàn bộ bộ lọc");
@@ -1767,11 +1751,11 @@
       });
     }
 
-    const r2020 = document.getElementById("randomMI2020Btn");
-    if (r2020) r2020.addEventListener("click", () => { buildRandomExam("MI2020"); renderMain(); });
+    const rNew = document.getElementById("randomMI2020NewBtn");
+    if (rNew) rNew.addEventListener("click", () => { buildRandomExam("MI2020_NEW"); renderMain(); });
 
-    const r2021 = document.getElementById("randomMI2021Btn");
-    if (r2021) r2021.addEventListener("click", () => { buildRandomExam("MI2021"); renderMain(); });
+    const rClassic = document.getElementById("randomMI2020ClassicBtn");
+    if (rClassic) rClassic.addEventListener("click", () => { buildRandomExam("MI2020_CLASSIC"); renderMain(); });
 
     const tToggle = document.getElementById("examTimerToggleBtn");
     if (tToggle) {
@@ -1877,8 +1861,8 @@
 
     const PRESETS = {
       pin2025: { data: "[6-8): 8, [8-10): 32, [10-12): 37, [12-14]: 23", conf: "0.95", e: "0.25", mu0: "10", alpha: "0.05" },
+      led2025: { data: "[12-16): 10, [16-20): 35, [20-24): 40, [24-28]: 15", conf: "0.95", e: "0.5", mu0: "20", alpha: "0.05" },
       sp2025: { data: "12: 11, 14: 12, 16: 16, 18: 20, 20: 14, 22: 18, 24: 9", conf: "0.95", e: "0.5", mu0: "20", alpha: "0.01" },
-      trung2024: { data: "60: 4, 65: 16, 70: 25, 75: 30, 80: 15, 85: 10", conf: "0.95", e: "1.0", mu0: "75", alpha: "0.01" },
     };
 
     main.querySelectorAll("[data-preset]").forEach((btn) => {

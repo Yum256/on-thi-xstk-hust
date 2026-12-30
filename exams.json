@@ -20,7 +20,7 @@
           "id": "2025.2-q1",
           "number": 1,
           "label": "Câu 1",
-          "points": null,
+          "points": 2,
           "topics": [
             "Xác suất toàn phần",
             "Công thức Bayes"
@@ -50,7 +50,7 @@
           "id": "2025.2-q2",
           "number": 2,
           "label": "Câu 2",
-          "points": null,
+          "points": 2,
           "topics": [
             "Phân phối đều",
             "Kỳ vọng và phương sai",
@@ -81,7 +81,7 @@
           "id": "2025.2-q3",
           "number": 3,
           "label": "Câu 3",
-          "points": null,
+          "points": 2,
           "topics": [
             "Biến ngẫu nhiên hai chiều liên tục",
             "Hàm mật độ biên",
@@ -112,7 +112,7 @@
           "id": "2025.2-q4",
           "number": 4,
           "label": "Câu 4",
-          "points": null,
+          "points": 4,
           "topics": [
             "Khoảng tin cậy một phía",
             "Kích thước mẫu tối thiểu",
@@ -198,7 +198,7 @@
           "id": "2025.1-q1",
           "number": 1,
           "label": "Câu 1",
-          "points": null,
+          "points": 2,
           "topics": [
             "Xác suất biến cố",
             "Hệ thống độc lập",
@@ -235,7 +235,7 @@
           "id": "2025.1-q2",
           "number": 2,
           "label": "Câu 2",
-          "points": null,
+          "points": 2,
           "topics": [
             "Biến ngẫu nhiên liên tục",
             "Hàm mật độ xác suất",
@@ -266,7 +266,7 @@
           "id": "2025.1-q3",
           "number": 3,
           "label": "Câu 3",
-          "points": null,
+          "points": 2,
           "topics": [
             "Biến ngẫu nhiên hai chiều rời rạc",
             "Tính độc lập",
@@ -297,7 +297,7 @@
           "id": "2025.1-q4",
           "number": 4,
           "label": "Câu 4",
-          "points": null,
+          "points": 4,
           "topics": [
             "Khoảng tin cậy cho kỳ vọng",
             "Khoảng tin cậy cho tỷ lệ",
