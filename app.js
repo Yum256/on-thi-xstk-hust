@@ -55,6 +55,24 @@
     });
   });
 
+  const SEMESTERS = [...new Set(DATA.exams.map((e) => e.semester))].sort((a, b) => b.localeCompare(a));
+  const SEMESTER_RANGE = SEMESTERS.length > 1
+    ? `${SEMESTERS[SEMESTERS.length - 1]} – ${SEMESTERS[0]}`
+    : (SEMESTERS[0] || "");
+  const COURSE_ORDER = ["MI2020", "MI2020E", "MI2020Q", "MI2021", "Khác"];
+  const COURSES = [...new Set(DATA.exams.map((e) => e.courseCode))].sort((a, b) => {
+    const ia = COURSE_ORDER.indexOf(a);
+    const ib = COURSE_ORDER.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+  const COURSE_LABELS = {
+    MI2020: "MI2020 (3TC)",
+    MI2020E: "MI2020E (English)",
+    MI2020Q: "MI2020Q",
+    MI2021: "MI2021 (2TC)",
+    "Khác": "Khác (không ghi mã)",
+  };
+
   // Persisted state
   function loadState() {
     try {
@@ -306,6 +324,8 @@
     const mastered = ALL_QUESTIONS.filter((q) => getStatus(q.id) === "mastered").length;
     const pct = total ? Math.round((mastered / total) * 100) : 0;
     document.getElementById("navTotalQuestions").textContent = String(total);
+    const navExams = document.getElementById("navTotalExams");
+    if (navExams) navExams.textContent = `${DATA.exams.length} đề`;
     document.getElementById("navFlashcardCount").textContent = String(STUDY.flashcards.length);
     document.getElementById("sidebarProgressPct").textContent = `${pct}%`;
     document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
@@ -331,7 +351,7 @@
   const VIEW_META = {
     dashboard: {
       title: "Tổng quan & Cấu trúc đề thi",
-      sub: `Phân tích từ ${DATA.exams.length} đề thi cuối kỳ HUST (${ALL_QUESTIONS.length} câu hỏi, 2023.2 – 2025.2)`,
+      sub: `Phân tích từ ${DATA.exams.length} đề thi cuối kỳ HUST (${ALL_QUESTIONS.length} câu hỏi, ${SEMESTER_RANGE})`,
     },
     practice: {
       title: "Ngân hàng Luyện theo Dạng bài",
@@ -339,15 +359,15 @@
     },
     exam: {
       title: "Phòng thi thử 90 phút",
-      sub: "Làm full đề gốc HUST hoặc tạo đề ngẫu nhiên chuẩn cấu trúc, bấm giờ và tự chấm theo thang 10",
+      sub: `Làm full ${DATA.exams.length} đề gốc HUST hoặc tạo đề ngẫu nhiên chuẩn cấu trúc, bấm giờ và tự chấm thang 10`,
     },
     formulas: {
       title: "Sổ tay Công thức & Máy tính Thống kê",
-      sub: "Hệ thống hóa công thức xuất hiện trong 7 đề thật kèm máy tính kiểm tra kết quả Casio tức thì",
+      sub: `Hệ thống hóa công thức xuất hiện trong ${DATA.exams.length} đề thật kèm máy tính kiểm tra kết quả Casio tức thì`,
     },
     flashcards: {
       title: "Flashcards Nhận dạng & Mẹo giải nhanh",
-      sub: "20 thẻ ghi nhớ những bẫy hay sai nhất trong đề thi Xác suất Thống kê HUST",
+      sub: `${STUDY.flashcards.length} thẻ ghi nhớ những bẫy hay sai nhất trong đề thi Xác suất Thống kê HUST`,
     },
   };
 
@@ -449,7 +469,7 @@
             </div>
           `;
         }).join("")
-      : '<div class="card empty-state">Xuất sắc! Bạn đã đánh dấu nắm vững toàn bộ 31/31 câu hỏi. Hãy vào Phòng thi thử 90 phút để kiểm tra tốc độ làm bài!</div>';
+      : `<div class="card empty-state">Xuất sắc! Bạn đã đánh dấu nắm vững toàn bộ ${total}/${total} câu hỏi. Hãy vào Phòng thi thử 90 phút để kiểm tra tốc độ làm bài!</div>`;
 
     const historyHtml = persisted.examHistory.length
       ? `
@@ -529,7 +549,7 @@
             <div class="mini-kpi">
               <div>
                 <div class="mini-kpi-label">Ngân hàng đề thật</div>
-                <div class="mini-kpi-sub">5 đề MI2020 • 2 đề MI2021</div>
+                <div class="mini-kpi-sub">${DATA.exams.filter((e) => e.courseCode === "MI2020").length} MI2020 • ${DATA.exams.filter((e) => e.courseCode === "MI2021").length} MI2021 • ${DATA.exams.filter((e) => e.courseCode !== "MI2020" && e.courseCode !== "MI2021").length} đề khác</div>
               </div>
               <div class="mini-kpi-val tabular">${DATA.exams.length} / ${total}</div>
             </div>
@@ -764,7 +784,6 @@
 
   function renderPractice() {
     const f = ui.practice;
-    const semesters = [...new Set(DATA.exams.map((e) => e.semester))];
     const filtered = getFilteredQuestions();
 
     const catPills = [
@@ -796,13 +815,12 @@
               <input type="search" class="input input-search" id="practiceSearchInput" value="${escapeHtml(f.query)}" aria-label="Tìm kiếm câu hỏi" placeholder="Tìm theo từ khóa (vd: Bayes, CLT, Student, pin, trứng vịt)..." />
             </div>
             <select class="select" id="practiceSemesterSelect" aria-label="Lọc theo học kỳ">
-              <option value="all">Mọi học kỳ</option>
-              ${semesters.map((s) => `<option value="${s}" ${f.semester === s ? "selected" : ""}>Kỳ ${s}</option>`).join("")}
+              <option value="all">Mọi học kỳ (${SEMESTERS.length})</option>
+              ${SEMESTERS.map((s) => `<option value="${s}" ${f.semester === s ? "selected" : ""}>Kỳ ${s}</option>`).join("")}
             </select>
             <select class="select" id="practiceCourseSelect" aria-label="Lọc theo mã học phần">
-              <option value="all">MI2020 &amp; MI2021</option>
-              <option value="MI2020" ${f.course === "MI2020" ? "selected" : ""}>Chỉ MI2020</option>
-              <option value="MI2021" ${f.course === "MI2021" ? "selected" : ""}>Chỉ MI2021</option>
+              <option value="all">Mọi mã học phần</option>
+              ${COURSES.map((c) => `<option value="${c}" ${f.course === c ? "selected" : ""}>${COURSE_LABELS[c] || c}</option>`).join("")}
             </select>
             <select class="select" id="practiceStatusSelect" aria-label="Lọc theo trạng thái ôn tập">
               <option value="all">Mọi trạng thái</option>
@@ -896,11 +914,16 @@
 
   function buildRandomExam(courseType) {
     stopExamTimer();
-    const probPool = ALL_QUESTIONS.filter((q) => q.primaryCategory === "prob");
-    const rv1dPool = ALL_QUESTIONS.filter((q) => q.primaryCategory === "rv1d");
-    const rv2dPool = ALL_QUESTIONS.filter((q) => q.primaryCategory === "rv2d");
-    const estPool = ALL_QUESTIONS.filter((q) => q.categories.includes("estimation") && !q.statement.includes("Câu 4") && !q.statement.includes("Câu 3"));
-    const testPool = ALL_QUESTIONS.filter((q) => q.categories.includes("testing") && !q.statement.includes("Câu 4") && !q.statement.includes("Câu 3"));
+    const isSelfContainedVi = (q) =>
+      q.courseCode !== "MI2020E" &&
+      !/số liệu ở\s*câu/i.test(q.statement) &&
+      !/Câu\s*[34]/i.test(q.statement);
+    const poolBase = ALL_QUESTIONS.filter(isSelfContainedVi);
+    const probPool = poolBase.filter((q) => q.primaryCategory === "prob");
+    const rv1dPool = poolBase.filter((q) => q.primaryCategory === "rv1d");
+    const rv2dPool = poolBase.filter((q) => q.primaryCategory === "rv2d");
+    const estPool = poolBase.filter((q) => q.categories.includes("estimation"));
+    const testPool = poolBase.filter((q) => q.categories.includes("testing"));
 
     const chosen = [];
     const usedIds = new Set();
@@ -964,12 +987,16 @@
         <div class="card">
           <div class="row-between">
             <div class="row-gap">
-              <label for="examPickerSelect" class="field-label" style="margin:0">Chọn đề gốc HUST:</label>
+              <label for="examPickerSelect" class="field-label" style="margin:0">Chọn đề gốc HUST (${DATA.exams.length} đề):</label>
               <select class="select" id="examPickerSelect">
-                ${DATA.exams.map((e) => `
-                  <option value="${e.id}" ${ex.mode === "original" && ex.examId === e.id ? "selected" : ""}>
-                    ${e.title} (${e.questions.length} câu)
-                  </option>
+                ${SEMESTERS.map((sem) => `
+                  <optgroup label="Học kỳ ${sem}">
+                    ${DATA.exams.filter((e) => e.semester === sem).map((e) => `
+                      <option value="${e.id}" ${ex.mode === "original" && ex.examId === e.id ? "selected" : ""}>
+                        ${escapeHtml(e.title)} (${e.questions.length} câu)
+                      </option>
+                    `).join("")}
+                  </optgroup>
                 `).join("")}
               </select>
             </div>

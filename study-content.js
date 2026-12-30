@@ -1,4 +1,4 @@
-// Domain blueprint, formulas, critical value tables, and flashcards derived from 7 HUST XSTK exams
+// Domain blueprint, formulas, critical value tables, and flashcards derived from 27 HUST XSTK final exams
 window.XSTK_STUDY = {
   categories: [
     {
@@ -7,8 +7,8 @@ window.XSTK_STUDY = {
       name: "Xác suất biến cố, Hệ thống & Công thức Bayes",
       badgeClass: "badge-crimson",
       weight: "2,0 – 3,0 điểm (Câu 1)",
-      frequency: "7/7 đề (100%)",
-      signals: "Tính $P(A+B)$, xung khắc, hệ nối tiếp/song song, máy báo lỗi 2 lần độc lập, xác suất có điều kiện $P(A \\mid B)$, tìm $n_{\\min}$ để có ít nhất 1 biến cố xảy ra.",
+      frequency: "27/27 đề (100%)",
+      signals: "Tính $P(A+B)$, xung khắc, hệ nối tiếp/song song, máy báo lỗi / IDS độ nhạy–độ đặc hiệu, lấy không hoàn lại, xác suất có điều kiện $P(A \\mid B)$, tìm $n_{\\min}$ để có ít nhất 1 biến cố xảy ra.",
       pitfalls: "Nhầm $P(A \\mid B)$ với $P(AB)$; quên biến cố đối \"ít nhất 1\" $= 1 - P(\\text{không cái nào})$; quên kiểm tra 2 lần độc lập phải nhân xác suất có điều kiện ($0,9^2$ và $0,05^2$)."
     },
     {
@@ -17,8 +17,8 @@ window.XSTK_STUDY = {
       name: "Biến ngẫu nhiên 1 chiều, Hàm mật độ & CLT",
       badgeClass: "badge-teal",
       weight: "2,0 – 2,5 điểm (Câu 2)",
-      frequency: "7/7 đề (100%)",
-      signals: "Tìm hằng số $k$ từ $\\int f(x)dx = 1$; lập bảng phân phối siêu bội (rút sản phẩm từ 1 hoặc 2 lô); biến đổi tuyến tính $Y = aX + b$; hàm phần nguyên $Y = [X]$; xấp xỉ $\\overline{X}$ bằng Định lý Giới hạn Trung tâm.",
+      frequency: "27/27 đề (100%)",
+      signals: "Tìm hằng số $k$ từ $\\int f(x)dx = 1$; phân phối Poisson, Mũ (tính không nhớ), Hình học, Siêu bội (1 hoặc 2 lô); biến đổi tuyến tính $Y = aX + b$; hàm phần nguyên $Y = [X]$; xấp xỉ chuẩn / CLT.",
       pitfalls: "Quên bình phương hệ số khi tính $V(aX + b) = a^2 V(X)$; nhầm $P(X = 4) = 0$ với BNN liên tục; nhầm $\\sigma_{\\overline{X}} = \\sigma / \\sqrt{n}$ với $\\sigma^2 / n$."
     },
     {
@@ -26,10 +26,10 @@ window.XSTK_STUDY = {
       shortName: "Dạng 3: BNN 2 chiều (X, Y)",
       name: "Biến ngẫu nhiên 2 chiều rời rạc & liên tục",
       badgeClass: "badge-purple",
-      weight: "2,0 điểm (Câu 3 MI2020)",
-      frequency: "5/5 đề MI2020 (100%)",
-      signals: "Bảng phân phối đồng thời tìm $p_1, p_2$ độc lập và $c$ không tương quan; hàm xác suất đồng thời $p_{X,Y}(x,y)$; hàm mật độ $f(x,y)$ trên miền tam giác $0 < y < x < 3$ hoặc dải song song tính $E(Y \\mid X = x)$.",
-      pitfalls: "Xác định sai cận tích phân khi chia miền ($0 < u < 1$ và $1 < u < 4$); nhầm điều kiện không tương quan $\\mathrm{Cov}(X,Y)=0$ với độc lập."
+      weight: "2,0 điểm (Câu 3 MI2020/E)",
+      frequency: "13/13 đề MI2020 & MI2020E",
+      signals: "Bảng phân phối đồng thời tìm $p_1, p_2$ độc lập, $c$ không tương quan, $E(X \\mid Y=y)$; hàm xác suất $p_{X,Y}(x,y)$; hai biến mũ tính $P(X_1 < X_2)$; hàm mật độ $f(x,y)$ trên miền tam giác tính $E(Y \\mid X = x)$.",
+      pitfalls: "Xác định sai cận tích phân khi chia miền ($0 < u < 1$ và $1 < u < 4$, hoặc $0 < 2y < x < 1$); nhầm điều kiện không tương quan $\\mathrm{Cov}(X,Y)=0$ với độc lập."
     },
     {
       id: "estimation",
@@ -37,8 +37,8 @@ window.XSTK_STUDY = {
       name: "Ước lượng điểm, Khoảng tin cậy & Cỡ mẫu",
       badgeClass: "badge-blue",
       weight: "2,0 – 3,0 điểm (Câu 3–4)",
-      frequency: "7/7 đề (100%)",
-      signals: "So sánh ước lượng không chệch/hiệu quả ($E, V$); khoảng tin cậy đối xứng vs một phía (tối đa/tối thiểu) cho $\\mu$ và $p$; tìm kích thước mẫu tối thiểu $n_{\\min}$ hoặc số mẫu cần khảo sát THÊM.",
+      frequency: "27/27 đề (100%)",
+      signals: "Ước lượng hợp lý cực đại (MLE), ước lượng không chệch/hiệu quả; khoảng tin cậy đối xứng vs một phía (tối đa/tối thiểu) cho $\\mu$ (chuẩn hoặc Student) và $p$; cỡ mẫu tối thiểu $n_{\\min}$.",
       pitfalls: "Dùng nhầm $z_{\\alpha/2}$ cho KTC 1 phía (phải dùng $z_\\alpha$!); quên chia đôi chiều rộng $L = 2\\varepsilon \\Rightarrow \\varepsilon = L/2$; quên trừ $n$ ban đầu khi đề hỏi \"cần khảo sát THÊM bao nhiêu\"."
     },
     {
@@ -47,9 +47,9 @@ window.XSTK_STUDY = {
       name: "Kiểm định giả thuyết thống kê (1 mẫu & 2 mẫu)",
       badgeClass: "badge-amber",
       weight: "2,0 – 3,0 điểm (Câu 4–5)",
-      frequency: "7/7 đề (100%)",
-      signals: "Kiểm định $\\mu > \\mu_0$, $\\mu < \\mu_0$, $\\mu \\ne \\mu_0$; kiểm định tỷ lệ $p = p_0$, $p > p_0$; so sánh hai kỳ vọng mẫu nhỏ ($n_1, n_2 < 30$, Student $T$ với $S_p^2$); so sánh hai tỷ lệ ($Z$ gộp $\\hat{p}$).",
-      pitfalls: "Chọn nhầm miền bác bỏ 1 phía ($z_\\alpha$) vs 2 phía ($z_{\\alpha/2}$); quên dùng $p_0(1-p_0)$ dưới mẫu số thay vì $\\hat{p}(1-\\hat{p})$ trong kiểm định 1 tỷ lệ; tính sai bậc tự do $k = n_1 + n_2 - 2$."
+      frequency: "27/27 đề (100%)",
+      signals: "Kiểm định $\\mu > \\mu_0$, $\\mu < \\mu_0$, $\\mu \\ne \\mu_0$ (mẫu lớn $Z$ & mẫu nhỏ Student $T$); sai lầm loại II $\\beta(\\mu,\\alpha)$; kiểm định 1 tỷ lệ; so sánh 2 kỳ vọng ($Z$ và Student $S_p^2$); so sánh 2 tỷ lệ.",
+      pitfalls: "Chọn nhầm miền bác bỏ 1 phía ($z_\\alpha$) vs 2 phía ($z_{\\alpha/2}$); quên đổi phương sai chưa hiệu chỉnh $\\tilde{s}^2$ sang $s^2 = \\frac{n}{n-1}\\tilde{s}^2$; tính sai bậc tự do $k = n_1 + n_2 - 2$."
     }
   ],
 
@@ -217,10 +217,16 @@ window.XSTK_STUDY = {
     ],
     student: [
       { k: 12, a005: "1,782", a0025: "2,179", a001: "2,681", a0005: "3,055" },
+      { k: 14, a005: "1,761", a0025: "2,145", a001: "2,624", a0005: "2,977" },
       { k: 15, a005: "1,753", a0025: "2,131", a001: "2,602", a0005: "2,947" },
       { k: 19, a005: "1,729", a0025: "2,093", a001: "2,539", a0005: "2,861" },
+      { k: 20, a005: "1,725", a0025: "2,086", a001: "2,528", a0005: "2,845" },
+      { k: 21, a005: "1,721", a0025: "2,080", a001: "2,518", a0005: "2,831" },
+      { k: 22, a005: "1,717", a0025: "2,074", a001: "2,508", a0005: "2,819" },
       { k: 27, a005: "1,703", a0025: "2,052", a001: "2,473", a0005: "2,771" },
-      { k: 29, a005: "1,699", a0025: "2,045", a001: "2,462", a0005: "2,756" }
+      { k: 28, a005: "1,701", a0025: "2,048", a001: "2,467", a0005: "2,763" },
+      { k: 29, a005: "1,699", a0025: "2,045", a001: "2,462", a0005: "2,756" },
+      { k: 38, a005: "1,686", a0025: "2,024", a001: "2,429", a0005: "2,712" }
     ]
   },
 
